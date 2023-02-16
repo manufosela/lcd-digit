@@ -1,32 +1,290 @@
 {
-  "version": 2,
-  "tags": [
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
     {
-      "name": "lcd-digit",
-      "description": "A component with a title and an action counter",
-      "properties": [
+      "kind": "javascript-module",
+      "path": "index.js",
+      "declarations": [],
+      "exports": [
         {
-          "name": "title",
-          "type": "String",
-          "description": "The title of your component",
-          "default": "Hey there"
-        },
-        {
-          "name": "counter",
-          "type": "Number",
-          "description": "An action counter",
-          "default": 0
-        }
-      ],
-      "events": [],
-      "slots": [],
-      "cssProperties": [
-        {
-          "name": "--lcd-digit-text-color",
-          "description": "Main Text Color",
-          "type": "Color"
+          "kind": "js",
+          "name": "LcdDigit",
+          "declaration": {
+            "name": "LcdDigit",
+            "module": "./src/LcdDigit.js"
+          }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "karma.conf.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lcd-digit.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "lcd-digit",
+          "declaration": {
+            "name": "LcdDigit",
+            "module": "/src/LcdDigit.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "stories/index.stories.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/LcdDigit.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "LcdDigit",
+          "members": [
+            {
+              "kind": "method",
+              "name": "_addEvents"
+            },
+            {
+              "kind": "method",
+              "name": "_removeEvents"
+            },
+            {
+              "kind": "method",
+              "name": "setDigitEvent",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setDigit",
+              "parameters": [
+                {
+                  "name": "digit"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "zeroEvent",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "modifyOne"
+            },
+            {
+              "kind": "method",
+              "name": "_checkValue"
+            },
+            {
+              "kind": "method",
+              "name": "counter"
+            },
+            {
+              "kind": "method",
+              "name": "stopCounter"
+            },
+            {
+              "kind": "method",
+              "name": "renderDigit"
+            },
+            {
+              "kind": "field",
+              "name": "display",
+              "default": "{\n  'empty': [\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0\n  ],\n  0: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  1: [\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  2: [\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1\n  ],\n  3: [\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  4: [\n    1, 0, 0, 0,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  5: [\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  6: [\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  7: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  8: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  9: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  ':': [\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 1, 0,\n    0, 0, 0, 0,\n    0, 0, 1, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0\n  ],\n}",
+              "privacy": "public",
+              "attribute": "display",
+              "type": {
+                "text": "object"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "digit",
+              "type": {
+                "text": "string"
+              },
+              "default": "'empty'",
+              "privacy": "public",
+              "attribute": "digit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "privacy": "public",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "lcdReference",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "privacy": "public",
+              "attribute": "lcd-reference"
+            },
+            {
+              "kind": "field",
+              "name": "increment",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "privacy": "public",
+              "attribute": "increment"
+            },
+            {
+              "kind": "field",
+              "name": "maxValue",
+              "type": {
+                "text": "number"
+              },
+              "default": "9",
+              "privacy": "public",
+              "attribute": "max-value"
+            },
+            {
+              "kind": "field",
+              "name": "intervalId",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "display",
+              "fieldName": "display"
+            },
+            {
+              "name": "digit",
+              "fieldName": "digit"
+            },
+            {
+              "name": "count",
+              "fieldName": "count"
+            },
+            {
+              "name": "lcd-reference",
+              "fieldName": "lcdReference"
+            },
+            {
+              "name": "max-value",
+              "fieldName": "maxValue"
+            },
+            {
+              "name": "increment",
+              "fieldName": "increment"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "lcd-digit",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LcdDigit",
+          "declaration": {
+            "name": "LcdDigit",
+            "module": "src/LcdDigit.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/lcd-digit-styles.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "lcdDigitStyles",
+          "default": "css/* css */ `\n  :host {\n    width: auto;\n    display: block;\n    background-color: transparent;\n    --dot-size: 16px;\n    --dot-margin: calc(var(--dot-size) / 8);\n  }\n  .digit {\n    width: calc(var(--dot-size) * 4 + calc(var(--dot-margin) * 8));\n    display: inline-block;\n    margin: 10px;\n    transform: skewX(-2deg);\n    transition: opacity 100ms ease;\n  }\n  .digit .cell {\n    width: var(--dot-size);\n    height: var(--dot-size);\n    margin: var(--dot-margin);\n    background-color: red;\n    border-radius: 2px;\n    display: inline-block;\n    opacity: 0.1;\n  }\n  .digit .cell.on {\n    opacity: 1;\n  }\n  .dot {\n    position: relative;\n    background: #ff0;\n    z-index: 10;\n    width: var(--dot-size);\n    height: var(--dot-size);\n  }\n`"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "lcdDigitStyles",
+          "declaration": {
+            "name": "lcdDigitStyles",
+            "module": "src/lcd-digit-styles.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/numbersLcdMatrix.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "numbersLcdMatrix",
+          "type": {
+            "text": "object"
+          },
+          "default": "{\n  'empty': [\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0\n  ],\n  0: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  1: [\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  2: [\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1\n  ],\n  3: [\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  4: [\n    1, 0, 0, 0,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  5: [\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  6: [\n    1, 1, 1, 1,\n    1, 0, 0, 0,\n    1, 0, 0, 0,\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  7: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  8: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1\n  ],\n  9: [\n    1, 1, 1, 1,\n    1, 0, 0, 1,\n    1, 0, 0, 1,\n    1, 1, 1, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1,\n    0, 0, 0, 1\n  ],\n  ':': [\n    0, 0, 0, 0,\n    0, 0, 0, 0,\n    0, 0, 1, 0,\n    0, 0, 0, 0,\n    0, 0, 1, 0,\n    0, 0, 0, 0,\n    0, 0, 0, 0\n  ],\n}"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "numbersLcdMatrix",
+          "declaration": {
+            "name": "numbersLcdMatrix",
+            "module": "src/numbersLcdMatrix.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "coverage/lcov-report/block-navigation.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "coverage/lcov-report/prettify.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "coverage/lcov-report/sorter.js",
+      "declarations": [],
+      "exports": []
     }
   ]
 }
